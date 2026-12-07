@@ -1,0 +1,200 @@
+[project]
+name = "project"
+version = "0.0.1"
+description = ""
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "detect-secrets>=1.5.0",
+    "pip-audit>=2.10.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+    "vulture>=2.16",
+]
+
+test = [
+]
+
+[tool.uv]
+default-groups = "all"
+
+
+
+
+
+
+
+
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                             ___ _   _ ___ ___                               #
+#                            | _ \ | | | __| __|                              #
+#                            |   / |_| | _|| _|                               #
+#                            |_|_\\___/|_| |_|                                #
+#                                                                             #
+#        See https://docs.astral.sh/ruff/configuration/ for more info.        #
+#                                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+[tool.ruff]
+line-length = 120
+indent-width = 4
+
+[tool.ruff.lint]
+preview = true
+select = [
+    "ASYNC",    # Flake8 Async
+    "B",        # Flake8 Bugbear
+    "D",        # pydocstyle
+#   "DOC",      # pydoclint
+    "E",        # pycodestyle
+    "F",        # Pyflakes
+    "FAST",     # FastAPI
+    "I",        # Isort
+    "N",        # Pep8 Naming
+    "NPY",      # NumPy
+    "PD",       # Pandas
+    "RUF",      # Ruff
+#   "S",        # Flake8 Bandit
+    "SIM",      # Flake8 Simplify
+    "UP",       # pyupgrade
+]
+ignore = [
+    "D100", # Missing docstring in public module
+    "D101", # Missing docstring in public class
+    "D104", # Missing docstring in public package
+    "D105", # Missing docstring in magic method
+    "D107", # Missing docstring in `__init__`
+
+    "D203", # 1 blank line required before class docstring (in favor of D211)
+    "D212", # Multi-line docstring summary should 
+            # start at the first line (in favor of D213)
+]
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                        ___   _   _  _ ___ ___ _____                         #
+#                       | _ ) /_\ | \| |   \_ _|_   _|                        #
+#                       | _ \/ _ \| .` | |) | |  | |                          #
+#                       |___/_/ \_\_|\_|___/___| |_|                          #
+#                                                                             #
+#    See https://bandit.readthedocs.io/en/1.8.2/config.html for more info.    #
+#                                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+[tool.bandit]
+exclude_dirs  = [ "tests" ]
+
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                        _   ___   __      _______   __                       #
+#                       | | | \ \ / /     |_   _\ \ / /                       #
+#                       | |_| |\ V /        | |  \ V /                        #
+#                        \___/  \_/         |_|   |_|                         #
+#                                                                             #
+#                See https://docs.astral.sh/ty/ for more info.                #
+#                                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+[tool.ty.analysis]
+respect-type-ignore-comments = true
+return-type-inference = "always"
+
+
+[tool.ty.environment]
+root = ["./src"] # TODO : add your project directories
+
+[tool.ty.terminal]
+error-on-warning = true
+output-format = "concise"
+                            
+           
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                        _____   _______ ___ ___ _____                        #
+#                       | _ \ \ / /_   _| __/ __|_   _|                       #
+#                       |  _/\ V /  | | | _|\__ \ | |                         #
+#                       |_|   |_|   |_| |___|___/ |_|                         #
+#                                                                             #
+#                           See for more info :                               #
+#         https://docs.pytest.org/en/stable/reference/customize.html          #
+#          https://pytest-cov.readthedocs.io/en/latest/config.html            #
+#                                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-ra", "-q"]
+testpaths = [
+    "tests",
+]
+
+# pytest-asyncio
+asyncio_debug = true
+asyncio_mode = "auto"
+
+# pytest-cov
+[tool.pytest.ini_options]
+addopts = "--cov-report html"
+
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                    ___ ___ ___     _  _   _ ___ ___ _____                   #
+#                   | _ \_ _| _ \   /_\| | | |   \_ _|_   _|                  #
+#                   |  _/| ||  _/  / _ \ |_| | |) | |  | |                    #
+#                   |_| |___|_|   /_/ \_\___/|___/___| |_|                    #
+#                                                                             #
+#             See https://github.com/pypa/pip-audit for more info.            #
+#                                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+
+[tool.pip-audit]
+# Support for pip-audit in pyproject.toml is still an open issue.
+# See https://github.com/pypa/pip-audit/issues/694.
+
+
+
+
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+#                    __   ___   _ _  _____ _   _ ___ ___                      #
+#                    \ \ / / | | | ||_   _| | | | _ \ __|                     #
+#                     \ V /| |_| | |__| | | |_| |   / _|                      #
+#                      \_/  \___/|____|_|  \___/|_|_\___|                     #
+#                                                                             #
+#          See https://github.com/jendrikseipp/vulture for more info.         #
+#                                                                             #
+# # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #        
+
+[tool.vulture]
+exclude = []
+ignore_decorators = ["@app.route", "@require_*"]
+ignore_names = []
+make_whitelist = true
+min_confidence = 80
+sort_by_size = true
