@@ -1,9 +1,9 @@
 [project]
-name = "project"
+name = "project"                                                               # TODO: Project name
 version = "0.0.1"
-description = ""
+description = ""                                                               # TODO: Project description
 readme = "README.md"
-license = "MIT"
+license = "MIT"                                                                # TODO: License
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
@@ -104,7 +104,7 @@ line-ending = "auto"
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 [tool.bandit]
-exclude_dirs = ["tests"]
+exclude_dirs = ["tests"]                                                       # TODO: Tests directory name
 
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -122,7 +122,7 @@ respect-type-ignore-comments = true
 return-type-inference = "always"
 
 [tool.ty.environment]
-root = ["./src"] # TODO : add your project directories
+root = []                                                                      # TODO: Add your project directories
 
 [tool.ty.terminal]
 error-on-warning = true
@@ -143,10 +143,8 @@ output-format = "concise"
 
 [tool.pytest]
 minversion = "9.0"
-addopts = ["-ra", "-q", "--cov=project", "--cov-report=html"]
-testpaths = [
-    "tests",
-]
+addopts = ["-ra", "-q", "--cov=project", "--cov-report=html"]                  # TODO: Change "--cov=<your_project>"
+testpaths = []                                                                 # TODO: Tests directory name
 
 # pytest-asyncio
 asyncio_debug = true
@@ -179,7 +177,7 @@ asyncio_mode = "auto"
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 [tool.vulture]
-exclude = []
+exclude = []                                                                   # TODO: Tests directory name
 ignore_decorators = ["@app.route", "@require_*"]
 ignore_names = []
 min_confidence = 60
