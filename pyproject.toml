@@ -28,7 +28,7 @@ dev = [
 default-groups = "all"
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14"]
+requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 
@@ -143,7 +143,7 @@ output-format = "concise"
 
 [tool.pytest]
 minversion = "9.0"
-addopts = ["-ra", "-q", "--cov=src", "--cov-report=html"]
+addopts = ["-ra", "-q", "--cov=project", "--cov-report=html"]
 testpaths = [
     "tests",
 ]
@@ -182,5 +182,5 @@ asyncio_mode = "auto"
 exclude = []
 ignore_decorators = ["@app.route", "@require_*"]
 ignore_names = []
-min_confidence = 80
+min_confidence = 60
 sort_by_size = true
