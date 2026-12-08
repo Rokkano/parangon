@@ -4,7 +4,7 @@ repos:
       - id: ruff
         name: ruff check
         description: "Run 'ruff check' for extremely fast Python linting"
-        entry: uv run ruff check --fix --config=pyproject.toml
+        entry: uv run ruff check --fix --config=pyproject.toml --exit-non-zero-on-fix
         language: system
         types_or: [python, pyi, jupyter]
         require_serial: true
@@ -26,23 +26,23 @@ repos:
 
       - id: uv-ty
         name: uv ty check
-        entry: uvx ty check . --python .venv
+        entry: uv run ty check --python .venv
         language: system
         types: [python]
-        
+
       # uv audit is still experimental. Once updated, uncomment and configure
       # for now, pip-audit will be used.
       #
       # - id: uv-audit
       #   name: uv audit
-      #   entry: uv audit --color auto --config-file pyproject.toml --locked 
+      #   entry: uv audit --color auto --config-file pyproject.toml --locked
       #   language: system
       #   pass_filenames: false
 
       - id: pip-audit
         name: pip audit
-        description: Scan locked dependencies for known vulnerabilities.
-        entry: pip-audit --strict --progress-spinner=off .
+        description: Scan dependencies for known vulnerabilities.
+        entry: uv run pip-audit --strict --progress-spinner=off .
         language: system
         files: ^pyproject\.toml$
         pass_filenames: false
@@ -52,14 +52,21 @@ repos:
         description: Detects high entropy strings that are likely to be passwords.
         entry: uv run detect-secrets-hook --baseline .secrets.baseline
         language: system
-        pass_filenames: false
-        
+
       - id: vulture
         name: vulture
         description: Uses static code analysis to detect unused code.
-        entry: vulture --config pyproject.toml
+        entry: uv run vulture --config pyproject.toml
         language: system
         types: [python]
+
+      - id: tomllint
+        name: tomllint
+        description: Checks TOML files for syntax errors.
+        entry: uv run tomllint
+        language: system
+        types: [toml]
+        require_serial: true
 
   # - repo: meta
   #   hooks:
