@@ -1,0 +1,142 @@
+_subdirectory: copier_template
+_templates_suffix: .jinja
+
+# ── Project ([project]) ───────────────────────────────────────────────────────
+project_name:
+  type: str
+  help: Project name (PyPI distribution name)
+  validator: >-
+    {% if not project_name | regex_search('^[A-Za-z][A-Za-z0-9._-]*$') %}
+    Letters, digits, ".", "_" and "-" only.
+    {% endif %}
+
+package_name:
+  type: str
+  help: Importable package name (source folder, used by ty, pytest --cov, vulture)
+  default: "{{ project_name | lower | replace('-', '_') | replace('.', '_') }}"
+  validator: >-
+    {% if not package_name | regex_search('^[a-z_][a-z0-9_]*$') %}
+    A valid lowercase Python identifier is required.
+    {% endif %}
+
+description:
+  type: str
+  help: Short project description
+  default: ""
+
+version:
+  type: str
+  help: Initial version
+  default: "0.0.1"
+
+license:
+  type: str
+  help: License (SPDX identifier)
+  choices: [MIT, Apache-2.0, BSD-3-Clause, GPL-3.0-or-later, LGPL-3.0-or-later, MPL-2.0, Proprietary]
+  default: MIT
+
+python_version:
+  type: str
+  help: Minimum Python version (requires-python = ">=X")
+  choices: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+  default: "3.12"
+
+build_backend:
+  type: str
+  help: Build backend ([build-system])
+  choices:
+    uv_build: uv_build
+    hatchling: hatchling
+    "none (no package to build)": none
+  default: uv_build
+
+# ── Layout ─────────────────────────────────────────────────────────────
+tests_dir:
+  type: str
+  help: Tests directory (bandit, pytest testpaths, vulture)
+  default: tests
+  when: "{{ use_pytest or security_tool == 'bandit' or use_vulture }}"
+
+# ── Ruff ([tool.ruff]) ───────────────────────────────────────────────────────
+line_length:
+  type: int
+  help: Maximum line length
+  default: 120
+
+use_pydocstyle:
+  type: bool
+  help: Enable docstring rules (D)?
+  default: true
+
+# Optional rule families
+use_async:   { type: bool, default: true,  help: "ASYNC rules (Flake8 Async)" }
+use_fastapi: { type: bool, default: false, help: "FAST rules (FastAPI)" }
+use_numpy:   { type: bool, default: false, help: "NPY rules (NumPy)" }
+use_pandas:  { type: bool, default: false, help: "PD rules (Pandas)" }
+
+# ── Security ─────────────────────────────────────────────────────────────────
+security_tool:
+  type: str
+  help: Static security analysis
+  choices:
+    "ruff S rules (flake8-bandit)": ruff-S
+    "Bandit (dedicated tool)": bandit
+    "None": none
+  default: ruff-S
+
+use_pip_audit:
+  type: bool
+  help: Audit dependencies with pip-audit?
+  default: true
+
+use_detect_secrets:
+  type: bool
+  help: Detect secrets with detect-secrets?
+  default: true
+
+# ── Typing ([tool.ty]) ───────────────────────────────────────────────────────
+type_checker:
+  type: str
+  help: Type checker
+  choices: [ty, pyright, none]
+  default: ty
+
+# ── Tests ([tool.pytest]) ────────────────────────────────────────────────────
+use_pytest:
+  type: bool
+  help: Use pytest?
+  default: true
+
+use_coverage:
+  type: bool
+  help: Measure coverage with pytest-cov?
+  default: true
+  when: "{{ use_pytest }}"
+
+use_pytest_asyncio:
+  type: bool
+  help: Use pytest-asyncio?
+  default: "{{ use_async }}"
+  when: "{{ use_pytest }}"
+
+# ── Dead code ([tool.vulture]) ───────────────────────────────────────────────
+use_vulture:
+  type: bool
+  help: Detect dead code with vulture?
+  default: true
+
+vulture_min_confidence:
+  type: int
+  help: Minimum vulture confidence (%)
+  default: 60
+  when: "{{ use_vulture }}"
+  validator: >-
+    {% if not 0 <= vulture_min_confidence <= 100 %}
+    Must be between 0 and 100.
+    {% endif %}
+
+# ── Hooks ────────────────────────────────────────────────────────────────────
+use_pre_commit:
+  type: bool
+  help: Install pre-commit hooks?
+  default: true

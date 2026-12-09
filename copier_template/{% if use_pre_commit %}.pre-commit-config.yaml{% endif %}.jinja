@@ -1,0 +1,127 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff check
+        description: "Run 'ruff check' for extremely fast Python linting"
+        entry: uv run ruff check --fix --config=pyproject.toml --exit-non-zero-on-fix
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+
+      - id: ruff-format
+        name: ruff format
+        description: "Run 'ruff format' for extremely fast Python formatting"
+        entry: uv run ruff format --config=pyproject.toml
+        language: system
+        types_or: [python, pyi, jupyter]
+        require_serial: true
+
+{%- if security_tool == 'bandit' %}
+      - id: bandit
+        name: bandit
+        description: Bandit is a tool for finding common security issues in Python code
+        entry: uv run bandit -c pyproject.toml
+        language: system
+        types: [python]
+{%- endif %}
+
+{%- if type_checker == 'pyright' %}
+      - id: pyright
+        name: pyright
+        entry: uv run pyright
+        language: system
+        types: [python]
+{%- endif %}
+{%- if type_checker == 'ty' %}
+      - id: uv-ty
+        name: uv ty check
+        entry: uv run ty check --python .venv
+        language: system
+        types: [python]
+{%- endif %}
+
+      # uv audit is still experimental. Once updated, uncomment and configure
+      # for now, pip-audit will be used.
+      #
+      # - id: uv-audit
+      #   name: uv audit
+      #   entry: uv audit --color auto --config-file pyproject.toml --locked
+      #   language: system
+      #   pass_filenames: false
+
+{%- if use_pip_audit %}
+      - id: pip-audit
+        name: pip audit
+        description: Scan dependencies for known vulnerabilities.
+        entry: uv run pip-audit --strict --progress-spinner=off .
+        language: system
+        files: ^pyproject\.toml$
+        pass_filenames: false
+{%- endif %}
+
+{%- if use_detect_secrets %}
+      - id: detect-secrets
+        name: detect secrets
+        description: Detects high entropy strings that are likely to be passwords.
+        entry: uv run detect-secrets-hook --baseline .secrets.baseline
+        language: system
+{%- endif %}
+
+{%- if use_vulture %}
+      - id: vulture
+        name: vulture
+        description: Uses static code analysis to detect unused code.
+        entry: uv run vulture --config pyproject.toml
+        language: system
+        types: [python]
+{%- endif %}
+
+
+  # ------------ Standard pre-commit hooks ------------ #
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=500"]
+      - id: check-ast
+      - id: check-builtin-literals
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs
+      - id: check-illegal-windows-names
+      - id: check-json
+      - id: check-merge-conflict
+        args: ["--assume-in-merge"]
+      - id: check-shebang-scripts-are-executable
+      - id: check-symlinks
+      - id: check-toml
+      - id: check-vcs-permalinks
+      - id: check-xml
+      - id: check-yaml
+        args: ["--allow-multiple-documents"]
+      - id: debug-statements
+      - id: destroyed-symlinks
+      - id: detect-aws-credentials
+        args: ["--allow-missing-credentials"]
+      - id: detect-private-key
+      # - id: double-quote-string-fixer
+      - id: end-of-file-fixer
+      # - id: file-contents-sorter
+      - id: fix-byte-order-marker
+      - id: forbid-new-submodules
+      # - id: forbid-submodules
+      - id: mixed-line-ending
+{%- if use_pytest %}
+      - id: name-tests-test
+        args: ["--pytest-test-first"]
+{%- endif %}
+      # - id: no-commit-to-branch
+      - id: pretty-format-json
+        args: ["--autofix", "--indent=4"]
+      - id: requirements-txt-fixer
+      - id: sort-simple-yaml
+      - id: trailing-whitespace
+
+  # - repo: meta
+  #   hooks:
+  #   - id: identity
