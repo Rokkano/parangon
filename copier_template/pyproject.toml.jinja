@@ -86,6 +86,9 @@ select = [
 {%- if use_pydocstyle %}
     "D",        # pydocstyle
 {%- endif %}
+{%- if use_pydocstyle and use_pydoclint %}
+    "DOC",      # pydoclint
+{%- endif %}
     "E",        # pycodestyle
     "F",        # Pyflakes
 {%- if use_fastapi %}

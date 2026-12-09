@@ -68,6 +68,12 @@ use_pydocstyle:
   help: Enable docstring rules (D)?
   default: true
 
+use_pydoclint:
+  type: bool
+  help: Enable docstring content rules (DOC, pydoclint)?
+  default: false
+  when: "{{ use_pydocstyle }}"
+
 # Optional rule families
 use_async:   { type: bool, default: true,  help: "ASYNC rules (Flake8 Async)" }
 use_fastapi: { type: bool, default: false, help: "FAST rules (FastAPI)" }
@@ -82,7 +88,7 @@ security_tool:
     "ruff S rules (flake8-bandit)": ruff-S
     "Bandit (dedicated tool)": bandit
     "None": none
-  default: ruff-S
+  default: bandit
 
 use_pip_audit:
   type: bool
