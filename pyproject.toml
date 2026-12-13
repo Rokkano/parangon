@@ -33,13 +33,6 @@ requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 
-
-
-
-
-
-
-
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 #                             ___ _   _ ___ ___                               #
 #                            | _ \ | | | __| __|                              #
@@ -55,13 +48,12 @@ line-length = 120
 indent-width = 4
 
 [tool.ruff.lint]
-preview = true
 select = [
     "ASYNC",    # Flake8 Async
     "B",        # Flake8 Bugbear
     "D",        # pydocstyle
 #   "DOC",      # pydoclint
-    "E",        # pycodestyle
+    "E", "W",   # pycodestyle
     "F",        # Pyflakes
     "FAST",     # FastAPI
     "I",        # Isort
@@ -83,6 +75,8 @@ ignore = [
     "D203", # 1 blank line required before class docstring (in favor of D211)
     "D212", # Multi-line docstring summary should start at the first line (D213)
 ]
+fixable = ["ALL"]
+unfixable = []
 
 # Allow unused variables when underscore-prefixed.
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
@@ -91,7 +85,7 @@ dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 quote-style = "double"
 indent-style = "space"
 skip-magic-trailing-comma = false
-line-ending = "auto"
+line-ending = "lf"
 
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -123,7 +117,10 @@ respect-type-ignore-comments = true
 return-type-inference = "always"
 
 [tool.ty.environment]
-root = []                                                                      # TODO: Add your project directories
+root = ["."]
+
+[tool.ty.src]
+exclude = [".venv"]
 
 [tool.ty.terminal]
 error-on-warning = true
@@ -144,12 +141,23 @@ output-format = "concise"
 
 [tool.pytest]
 minversion = "9.0"
-addopts = ["-ra", "-q", "--cov=project", "--cov-report=html"]                  # TODO: Change "--cov=<your_project>"
-testpaths = []                                                                 # TODO: Tests directory name
+addopts = ["-ra"]
+pythonpath = ["."]
+testpaths = ["tests"]
 
 # pytest-asyncio
 asyncio_debug = true
+asyncio_default_fixture_loop_scope = "function"
 asyncio_mode = "auto"
+
+[tool.coverage.report]
+fail_under = 50
+
+[tool.coverage.run]
+omit = [
+    # Omit test files
+    "./tests/**",
+]
 
 
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
